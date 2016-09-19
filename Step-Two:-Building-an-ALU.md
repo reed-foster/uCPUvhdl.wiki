@@ -196,3 +196,4 @@ blez_res  &lt;=   "11111111" when (A = "00000000" or A(7) = '1') else "00000000"
 </pre>Note that for the bgz function, A must not equal zero <strong>and</strong> A must be positive, while for the blez function, A must equal zero <strong>or</strong> A must be negative.
 <p>The rest of the code for the ALU component is not very exciting, just signal declaration and a mux of the outputs depending on the opcode.
 </p>
+[Previous Step (Instruction Set)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-One:-Instruction-Set) | [Next Step (Fetching, Decoding Instructions)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Three:-Fetching,-Decoding-Instructions) 
