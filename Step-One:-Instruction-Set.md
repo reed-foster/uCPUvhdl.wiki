@@ -259,4 +259,5 @@ Below I have included a table of the bit pattern for each two-byte (16-bit) inst
 	</td>
 </tr>
 </tbody>
-</table>	
+</table>
+[Next Step (Building an ALU)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Two:-Building-an-ALU)
