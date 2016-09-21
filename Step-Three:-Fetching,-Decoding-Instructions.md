@@ -171,4 +171,5 @@ with opcode_tmp select
    is_ldi &lt;= '1' when (opcode_tmp = "01" and rt_tmp = "110") else '0';
    is_branch &lt;= '1' when (opcode_tmp = "01" and (rt_tmp = "001" or rt_tmp = "010" or rt_tmp = "011" or rt_tmp = "100" or rt_tmp = "101")) else '0';
 </pre>
+<p>The final output of the instruction decoder are the register addresses of the operands. For "r-type" instructions, 
 [Previous Step (Building an ALU)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Two:-Building-an-ALU)
