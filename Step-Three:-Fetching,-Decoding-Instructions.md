@@ -171,5 +171,13 @@ with opcode_tmp select
    is_ldi &lt;= '1' when (opcode_tmp = "01" and rt_tmp = "110") else '0';
    is_branch &lt;= '1' when (opcode_tmp = "01" and (rt_tmp = "001" or rt_tmp = "010" or rt_tmp = "011" or rt_tmp = "100" or rt_tmp = "101")) else '0';
 </pre>
-<p>The final output of the instruction decoder are the register addresses of the operands. For "r-type" instructions, 
+<p>The final output of the instruction decoder are the register addresses of the operands. For r-type instructions both the address of rt and rs are needed, while for i-type instructions, only the address of rs is needed. The address of rs is always bits [13:11] of the instruction word, and rt is always bits [10:8]. The code for these outputs is as follows:</p>
+<pre>rt_tmp <= instruction (10 downto 8);
+...
+rt <= rt_tmp;
+</pre>
+<p>Bits [10:8] are stored in the signal "rt_tmp" because some calculations depend on the value of rt to determine which instruction should be executed. The code for rs:</p>
+<pre>rs  <= "000" when (is_ldi = '1') else instruction (13 downto 11);
+</pre>
+<p>The value of rs is set to zero when the instruction is a ldi (load immediate) because the ALU opcode for ldi is addition (to simplify design of the execution unit). If the value of rs was actually used for the addition, then the immediate that would be stored in rs would be the immediate + the address of rs.</p>
 [Previous Step (Building an ALU)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Two:-Building-an-ALU)
