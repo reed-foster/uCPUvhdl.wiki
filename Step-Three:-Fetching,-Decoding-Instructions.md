@@ -138,7 +138,7 @@ end behavioral;
 </p>
 <pre>shift_tmp &lt;= shift_tmp (7 downto 0) &amp; shift_in;
 </pre>
-<p>This selects the lower byte of the signal stored in the shift register, concatenates it with the incoming byte, and stores it back in the shift register. Now, on to decoding the instruction.
+<p>This selects the lower byte of the signal stored in the shift register, concatenates it with the incoming byte, and stores it back in the shift register. This only occurs on the rising edge of the clock and when the "en" signal is equal to one. Now, on to decoding the instruction.
 </p>
 <p>The first few instructions for the ALU opcode are easy to decode; they share their value with the function bit in the instruction. For the next instructions, the branch instructions, the alu opcode is determined based on the instruction opcode and rt field. Since all of the branches are comparisons to zero, only one operand is supplied, allowing the rt field to be used as a function field.
 </p>
