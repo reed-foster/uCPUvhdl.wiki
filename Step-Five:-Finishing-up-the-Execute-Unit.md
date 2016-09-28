@@ -11,7 +11,7 @@ entity branch_unit is
          pc_in     : in  std_logic_vector (15 downto 0);
          pc_out    : out std_logic_vector (15 downto 0));
 end branch_unit;
-
+[Previous Step (Register File)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Four:-Register-File)
 architecture structural of branch_unit is
    signal pc_in_plus_imm, pc_in_plus_2, imm16 : std_logic_vector (15 downto 0) := (others => '0');
    
