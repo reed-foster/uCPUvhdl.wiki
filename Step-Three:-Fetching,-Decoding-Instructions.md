@@ -180,4 +180,4 @@ rt <= rt_tmp;
 <pre>rs  <= "000" when (is_ldi = '1') else instruction (13 downto 11);
 </pre>
 <p>The value of rs is set to zero when the instruction is a ldi (load immediate) because the ALU opcode for ldi is addition (to simplify design of the execution unit). If the value of rs was actually used for the addition, then the immediate that would be stored in rs would be the immediate + the address of rs.</p>
-[Previous Step (Building an ALU)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Two:-Building-an-ALU)
+[Previous Step (Building an ALU)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Two:-Building-an-ALU) | [Next Step (Register File)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Four:-Register-File)
