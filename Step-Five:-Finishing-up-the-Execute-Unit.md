@@ -11,7 +11,6 @@ entity branch_unit is
          pc_in     : in  std_logic_vector (15 downto 0);
          pc_out    : out std_logic_vector (15 downto 0));
 end branch_unit;
-[Previous Step (Register File)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Four:-Register-File)
 architecture structural of branch_unit is
    signal pc_in_plus_imm, pc_in_plus_2, imm16 : std_logic_vector (15 downto 0) := (others => '0');
    
@@ -42,3 +41,4 @@ begin
 end structural;
 </pre>
 <p>The resulting "pc_out" signal is then inputted into the instruction fetch unit's "pc_in" input, and replaces the value in the program counter before the next instruction is fetched.</p>
+[Previous Step (Register File)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Four:-Register-File)
