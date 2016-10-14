@@ -142,7 +142,7 @@ end behavioral;
 </p>
 <p>The first few instructions for the ALU opcode are easy to decode; they share their value with the function bit in the instruction. For the next instructions, the branch instructions, the alu opcode is determined based on the instruction opcode and rt field. Since all of the branches are comparisons to zero, only one operand is supplied, allowing the rt field to be used as a function field.
 </p>
-<p><em>If this seems strange, this was taken right out of the MIPS Instruction Set; MIPS uses rt as a function register for compare to zero instructions to save opcodes for other instructions that may need more than one register.</em>
+<p><em>If this seems strange, this was taken right out of the MIPS Instruction Set; MIPS uses rt as a function field for compare to zero instructions to save opcodes for other instructions that may need more than one register.</em>
 </p>
 <p>In addition to branch instructions, there are load and store instructions that also will require the ALU to calculate the memory address (load immediate does not need addition, but I implemented it anyway for simplicity of designing the execution unit). If the instruction opcode supplied to the decoder is a load or store instruction (3 or 4), then the ALU opcode output should be 2 for addition. This explanation is a bit confusing, but should make more sense with a little bit of code.
 </p>
