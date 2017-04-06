@@ -2,7 +2,7 @@
 
 This set of pages explains the instruction set of the muCPU and its making.
 
-###Table of Contents:
+### Table of Contents:
 [Step 1: Instruction Set](https://github.com/reed-foster/uCPUvhdl/wiki/Step-One:-Instruction-Set)
 
 [Step 2: Building an ALU](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Two:-Building-an-ALU)
