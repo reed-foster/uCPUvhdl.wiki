@@ -1,5 +1,6 @@
 # Welcome to the uCPUvhdl wiki!
 
+uCPUvhdl is the repository for muCPU &mdash; an 8-bit CPU implemented in VHDL.
 This set of pages explains the instruction set of the muCPU and its making.
 
 ### Table of Contents:
