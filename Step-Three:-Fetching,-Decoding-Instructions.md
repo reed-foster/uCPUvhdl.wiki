@@ -182,7 +182,7 @@ rt_tmp <= instruction (10 downto 8);
 ...
 rt <= rt_tmp;
 ```
-Bits [10:8] are stored in `rt_tmp` because some calculations depend on the value of `rt` to determine which instruction should be executed *(a drawback of VHDL which led me to look at developing an HDL which downcompiles to VHDL &mdash; lots of signals like this can clutter source files and make code harder to read)*. The code for `rs`:
+Bits [10:8] are stored in `rt_tmp` because some calculations depend on the value of `rt` to determine which instruction should be executed *(a drawback of VHDL which led me to look at developing my own HDL which downcompiles to VHDL &mdash; lots of signals like this can clutter source files and make code harder to read)*. The code for `rs`:
 
 ```vhdl
 --rs
