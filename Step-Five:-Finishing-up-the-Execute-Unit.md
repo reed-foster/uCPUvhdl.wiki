@@ -1,7 +1,9 @@
-<h2>Step Five: Finishing up the Execute Unit</h2>
-<p>Now that the instruction decoder, register file, and ALU have been built, there remains the branch unit. The branch unit calculates the address of the next instruction to be executed by either incrementing the current address, or adding the immediate value decoded by the instruction decoder to the current address.</p>
-<p>This is done by using two adders and a multiplexer; the input to the multiplexer is an and of the ALU comparison result and the "is_branch" signal:</p>
-<pre>library ieee;
+## Step Five: Finishing up the Execute Unit
+Now that the instruction decoder, register file, and ALU have been built, the only remaining component of the execute stage is the branch unit. The branch unit calculates the address of the next instruction to be executed by either incrementing the current address, or adding the immediate value decoded by the instruction decoder to the current address.
+This is done by using two adders and a multiplexer; the input to the multiplexer is a logical and of the ALU comparison result and the signal `is_branch`:
+
+```vhdl
+library ieee;
 use ieee.std_logic_1164.all;
 
 entity branch_unit is
@@ -39,6 +41,7 @@ begin
                                  s      => pc_in_plus_2);
    imm16 <= (15 downto 8 => imm(7)) & imm;
 end structural;
-</pre>
-<p>The resulting "pc_out" signal is then inputted into the instruction fetch unit's "pc_in" input, and replaces the value in the program counter before the next instruction is fetched.</p>
+```
+`pc_out` is then fed into the instruction fetch unit's `pc_in`, and replaces the value in the program counter on the next rising clock edge.
+
 [Previous Step (Register File)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Four:-Register-File)
