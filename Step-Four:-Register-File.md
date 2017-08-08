@@ -1,7 +1,10 @@
-<h2>Step Four: Register File</h2>
-<p>The register file is a small block of very fast memory located close to the execution hardware. The register file in the muCPU has 8, single byte registers.</p>
-<p>Because the register file behaves as a block of memory, VHDL code for it is very simple:</p>
-<pre>library ieee;
+## Step Four: Register File
+The register file is a small block of very fast memory located close to the execution hardware. The register file in the muCPU has 8, single byte registers.
+
+Because the register file behaves as a block of memory, VHDL code for it is relatively simple:
+
+```vhdl
+library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
@@ -36,6 +39,7 @@ begin
    r7  <= reg_dat(7);
    
 end behavioral;
-</pre>
-<p>To improve speed of execution, both operands are loaded simultaneously, hence the opA and opB outputs (op is short for operand in this case). On the rising edge of the clock when "write_en" is high, the data in the "write_data" input is written to the register at the location specified by the "write_addr" signal. The <code>reg_dat(0) <= "00000000";</code> line clears the zero register after any write to the register file. This is done because the design of the processor specifies that the first register is a "zero" register; its output is always 0. The outputs of opA and opB are updated whenever the inputs for opA_addr and opB_addr, the addresses for the two registers, are updated.</p>
+```
+To improve speed of execution, both operands are loaded simultaneously, hence the `opA` and `opB` outputs (op is short for operand in this case). On the rising edge of the clock when `write_en` is high, the data in `write_data` is written to the register at the location specified by `write_addr`. The line `reg_dat(0) <= "00000000";` clears the zero register after any write to the register file. This is done because the design of the processor specifies that the first register is a "zero" register; its output is always 0. `opA` and `opB` are updated whenever the inputs `opA_addr` and `opB_addr`, the addresses for the two registers, are updated.
+
 [Previous Step (Fetching, Decoding Instructions)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Three:-Fetching,-Decoding-Instructions) | [Next Step (Finishing up the Execute Unit)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Five:-Finishing-up-the-Execute-Unit)
