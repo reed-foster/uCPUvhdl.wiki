@@ -1,1 +1,0 @@
-<h2>Step Six: Memory</h2>

@@ -13,3 +13,5 @@ This set of pages explains the instruction set of the muCPU and its making.
 [Step 4: Register File](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Four:-Register-File)
 
 [Step 5: Finishing up the Execute Unit](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Five:-Finishing-up-the-Execute-Unit)
+
+[Step 6: Memory/IO](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Six:-Memory-IO)

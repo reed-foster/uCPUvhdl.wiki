@@ -15,16 +15,16 @@ entity branch_unit is
 end branch_unit;
 architecture structural of branch_unit is
    signal pc_in_plus_imm, pc_in_plus_2, imm16 : std_logic_vector (15 downto 0) := (others => '0');
-   
+
    component adder is
       generic(dwidth : positive);
       port (a : in  std_logic_vector (dwidth-1 downto 0);
             b : in  std_logic_vector (dwidth-1 downto 0) := (dwidth-1 downto 2 => '0') & "10";
             s : out std_logic_vector (dwidth-1 downto 0));
    end component;
-   
+
 begin
-   
+
    pc_out <=   pc_in_plus_imm when (is_branch = '1' and res = '1') else
                pc_in_plus_2;
 
@@ -44,4 +44,4 @@ end structural;
 ```
 `pc_out` is then fed into the instruction fetch unit's `pc_in`, and replaces the value in the program counter on the next rising clock edge.
 
-[Previous Step (Register File)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Four:-Register-File)
+[Previous Step (Register File)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Four:-Register-File) | [Next Step (Memory/IO)](https://github.com/reed-foster/uCPUvhdl/wiki/Step-Six:-Memory-IO)
