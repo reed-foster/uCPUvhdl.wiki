@@ -93,6 +93,8 @@ The next 4K section is allocated to RAM. There is a large blank space between RA
 
 The only part left before the full memory component is complete is the I/O logic. The CPU core interface for `iobank` is essentially identical to that of the RAM component. `iobank`'s real difference is in its write implementation. Because multiple devices can write to it, arbitration is necessary. For this application, I opted for a very simple approach &mdash; block CPU writes while an external device is writing to I/O.
 
+Below is the a single-port implementation of iobank (the actual implementation has 4 ports, each of which is implemented the exact same way in `iobank.vhd`)
+
 ```vhdl
 entity iobank is
     port(cpu_data_in    : in    std_logic_vector (7 downto 0);
@@ -106,7 +108,7 @@ entity iobank is
          portA_data_in  : in    std_logic_vector (7 downto 0);
          portA_data_out : out   std_logic_vector (7 downto 0);
          portA_we       : in    std_logic;
-         portA_out_ctl  : out   std_logic;
+         portA_out_ctl  : out   std_logic
 	);
 end iobank;
 
